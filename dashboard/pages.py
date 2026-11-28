@@ -51,7 +51,7 @@ detectors and receives an access decision before it reaches a resource.</p>""", 
                     st.write("")
     st.write("")
     st.markdown("#### Detection pipeline")
-    steps = [("01 · features", "38 traffic features → one-hot protocol/service/flag, log-scaled, standardized."),
+    steps = [("01 · features", "41 traffic features → one-hot protocol/service/flag, log-scaled, standardized."),
              ("02 · xgboost", "Supervised model for known attack families: DoS, Probe, R2L, U2R."),
              ("03 · autoencoder", "Trained on normal traffic only; high reconstruction error = unfamiliar behaviour."),
              ("04 · policy + shap", "Rules map both scores to a decision; TreeSHAP lists the features behind it.")]
