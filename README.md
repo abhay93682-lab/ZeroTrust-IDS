@@ -3,7 +3,7 @@
 **An AI-based intrusion detection system for Zero Trust security.** Every network connection is scored by a
 hybrid detector and mapped to a Zero Trust access decision: **ALLOW**, **STEP-UP (MFA)** or **BLOCK**.
 
-**Live dashboard:** _link added after deployment_
+**Live dashboard:** https://zerotrust-ids-abhay.streamlit.app
 
 ## How it works
 
