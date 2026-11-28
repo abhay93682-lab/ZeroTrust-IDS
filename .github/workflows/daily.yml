@@ -1,0 +1,40 @@
+name: Daily health check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "30 3 * * *"   # every day 09:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run tests (policy rules + synthetic end-to-end run)
+        run: |
+          set -o pipefail
+          python -m pytest -q 2>&1 | tee pytest.log
+      - name: Append to health log and commit (scheduled runs only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir -p docs
+          [ -f docs/HEALTH_LOG.md ] || printf "# Automated health log\n\nDaily CI run: policy unit tests + end-to-end run on synthetic NSL-KDD-style data.\n\n| Date (UTC) | Python | scikit-learn | Tests |\n|---|---|---|---|\n" > docs/HEALTH_LOG.md
+          SKL=$(python -c "import sklearn;print(sklearn.__version__)")
+          RESULT=$(tail -n 1 pytest.log)
+          echo "| $(date -u +%Y-%m-%d) | 3.12 | $SKL | $RESULT |" >> docs/HEALTH_LOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/HEALTH_LOG.md
+          git commit -m "chore: daily health check $(date -u +%Y-%m-%d)"
+          git push

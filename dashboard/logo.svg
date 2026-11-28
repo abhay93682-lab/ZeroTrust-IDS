@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44">
+  <rect x="2" y="4" width="36" height="36" rx="6" fill="#10b981"/>
+  <path d="M20 10l10 4v7c0 6.5-4.4 10.4-10 11.8C14.4 31.4 10 27.5 10 21v-7z" fill="none" stroke="#062a1f" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M15.5 21.5l3.2 3.2 6-6.2" fill="none" stroke="#062a1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="22" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#ecfdf5">ZeroTrust-IDS</text>
+  <text x="48" y="37" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6ee7b7">security console</text>
+</svg>

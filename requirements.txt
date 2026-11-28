@@ -1,0 +1,8 @@
+# scikit-learn and xgboost are pinned to the versions used to train models/ztids_nslkdd.joblib
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+streamlit>=1.50
+pytest>=8.0
