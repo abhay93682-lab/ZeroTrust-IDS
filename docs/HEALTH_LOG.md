@@ -1,0 +1,7 @@
+# Automated health log
+
+Daily CI run: policy unit tests + end-to-end run on synthetic NSL-KDD-style data.
+
+| Date (UTC) | Python | scikit-learn | Tests |
+|---|---|---|---|
+| 2026-11-29 | 3.12 | 1.9.1 | 4 passed in 1.83s |
