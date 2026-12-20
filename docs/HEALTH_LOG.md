@@ -25,3 +25,4 @@ Daily CI run: policy unit tests + end-to-end run on synthetic NSL-KDD-style data
 | 2026-12-17 | 3.12 | 1.9.1 | 4 passed in 1.51s |
 | 2026-12-18 | 3.12 | 1.9.1 | 4 passed in 2.69s |
 | 2026-12-19 | 3.12 | 1.9.1 | 4 passed in 1.33s |
+| 2026-12-20 | 3.12 | 1.9.1 | 4 passed in 1.55s |
